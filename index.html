@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Техкон – обслуживание и ремонт недвижимости</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --primary: #1a73e8;
+      --primary-soft: #e8f0fe;
+      --text: #1f1f23;
+      --muted: #6b6b6f;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #eef2ff 0, #f5f5f7 45%, #f9fafb 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    /* HEADER */
+    header { padding: 12px 0 10px; }
+
+    .header-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .header-top span { white-space: nowrap; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(26,115,232,0.08);
+      color: var(--primary);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.1vw, 2.5rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .brand-highlight {
+      padding: 2px 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin-top: 6px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+    }
+    .hero-tags span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.04);
+      color: #374151;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px 18px 22px;
+      display: grid;
+      grid-template-rows: auto auto auto;
+      gap: 14px;
+      position: relative;
+    }
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hero-stat strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+    .hero-image {
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1a237e, #3949ab);
+      padding: 12px;
+      color: #e5e7eb;
+      position: relative;
+      overflow: hidden;
+      min-height: 110px;
+    }
+    .hero-image-main {
+      font-size: 0.95rem;
+      max-width: 260px;
+    }
+    .hero-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .hero-step {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f3f4f6;
+    }
+
+    /* SECTIONS */
+    main { margin-top: 0; }
+    section.card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .about-inner {
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      border: none;
+      font-size: 0.95rem;
+    }
+    .about-inner p { margin-bottom: 10px; }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.85rem;
+    }
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #374151;
+    }
+
+    /* ACCORDION */
+    .accordion {
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+    .accordion-item + .accordion-item {
+      border-top: 1px solid #e5e7eb;
+    }
+    .accordion-header {
+      width: 100%;
+      padding: 10px 12px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .accordion-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .accordion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+    .accordion-chevron {
+      transition: transform 0.18s ease;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(90deg);
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.22s ease;
+      padding: 0 12px;
+    }
+    .accordion-item.open .accordion-body {
+      padding-bottom: 10px;
+    }
+    .accordion-body-inner {
+      padding-top: 2px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .accordion-body-inner ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+    .accordion-body-inner li {
+      margin-bottom: 3px;
+    }
+
+    /* FORM */
+    form {
+      margin-top: 4px;
+      font-size: 0.9rem;
+    }
+    label { display: block; margin-bottom: 6px; }
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid #d1d5db;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      cursor: pointer;
+    }
+    .file-input-wrapper {
+      margin-top: 10px;
+    }
+    .muted {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(26,115,232,0.35);
+    }
+    .btn-primary span {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* CONTACTS & FOOTER */
+    .contacts-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: center;
+    }
+    .contacts-list li {
+      margin-bottom: 4px;
+    }
+    footer {
+      padding: 14px 0 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-card { order: -1; }
+      .header-top {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+
+    <div class="header-top">
+      <span>Телефон: +7 (999) 000‑00‑00</span>
+      <span>E‑mail: info@tekhkon.ru</span>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Комплексное обслуживание и ремонт объектов
+        </div>
+
+        <h1><span class="brand-highlight">Техкон</span> – обслуживание и ремонт недвижимости</h1>
+
+        <p class="hero-sub">
+          Мы берем заботу о недвижимости на себя — вы наслаждаетесь покоем без хлопот.
+        </p>
+        <div class="hero-tags">
+          <span>Инженерные системы</span>
+          <span>Слаботочные системы</span>
+          <span>Сезонные работы</span>
+          <span>Ремонт и эксплуатация</span>
+        </div>
+      </div>
+
+      <!-- Визуальный блок -->
+      <div class="hero-card">
+        <div class="hero-stat">
+          <div>
+            <span>Типы объектов</span>
+            <strong>Офисы, склады, производство, жильё</strong>
+          </div>
+          <div>
+            <span>Формат работ</span>
+            <strong>Комплексное, абонентское, разовые</strong>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-image-main">
+            Инженерные системы, сезонные работы, ремонт и уход за недвижимостью —
+            в едином сервисе эксплуатации.
+          </div>
+        </div>
+        <div class="hero-steps">
+          <div class="hero-step">Технический аудит</div>
+          <div class="hero-step">Устранение проблем</div>
+          <div class="hero-step">Обслуживание 24/7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- О компании -->
+  <section class="card">
+    <h2>О компании</h2>
+    <div class="about-inner">
+      <p>
+        Мы работаем с коммерческими зданиями и частным жильём: офисные здания, складские и
+        производственные комплексы, жилые дома (МКД), частные дома и квартиры в Москве и области.
+      </p>
+      <p>
+        Формат работы подбираем под объект и задачи: комплексное обслуживание всех систем,
+        абонентская поддержка отдельных направлений или разовые работы с аварийными выездами 24/7.
+      </p>
+      <div class="pill-list">
+        <span class="pill">Эксплуатация инженерных систем</span>
+        <span class="pill">Сезонные работы и территория</span>
+        <span class="pill">Ремонт помещений и отделка</span>
+        <span class="pill">Обслуживание частных домов и бассейнов</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги: аккордеон -->
+  <section class="card">
+    <h2>Услуги</h2>
+
+    <div class="accordion" id="services">
+      <!-- Инженерные системы -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <div class="accordion-header-title">
+            <div class="accordion-icon">⚙️</div>
+            <div>
+              <div>Инженерные системы</div>
+              <div class="muted">Отопление, вода, электро, вентиляция и климат</div>
+            </div>
+          </div>
+          <span class="accordion-chevron">▶</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <ul>
+              <li>Техническое обслуживание и профилактика систем отопления.</li>
+              <li>Техническое обслуживание и профилактика систем водоснабжения и водоотведения.</li>
+              <li>Обслуживание системы электроснабжения.</li>
+              <li>Обслуживание систем вентиляции и кондиционирования.</li>
+              <li>Аварийное обслуживание 24/7, устранение протечек и аварий.</li>
+              <li>Ремонт и замена оборудования, подготовка к отопительному сезону.</li>
+              <li>Обслуживание внутренних сетей и насосного оборудования.</li>
+              <li>Прочистка канализации.</li>
+              <li>Обслуживание счётчиков воды.</li>
+              <li>Обслуживание ВРУ и электрощитовых.</li>
+              <li>Обслуживание внутреннего и наружного освещения.</li>
+              <li>Замена светильников и электроустановочных изделий.</li>
+              <li>Проверка заземления и молниезащиты, электроизмерения и испытания.</li>
+              <li>Обслуживание резервных источников питания (ДГУ, ИБП).</li>
+              <li>Обслуживание приточно-вытяжных установок и систем кондиционирования.</li>
+              <li>Чистка и дезинфекция вентиляционных каналов, замена фильтров.</li>
+              <li>Ремонт и настройка климатического оборудования.</li>
+              <li>Обслуживание домашних бассейнов (техника, вода, сезонный уход).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Слаботочные системы -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <div class="accordion-header-title">
+            <div class="accordion-icon">📡</div>
+            <div>
+              <div>Слаботочные системы</div>
+              <div class="muted">Безопасность, связь и инфраструктура</div>
+            </div>
+          </div>
+          <span class="accordion-chevron">▶</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <ul>
+              <li>Система контроля и управления доступом (СКУД).</li>
+              <li>Охранная сигнализация.</li>
+              <li>Пожарная сигнализация и оповещение.</li>
+              <li>Видеонаблюдение.</li>
+              <li>Система диспетчеризации.</li>
+              <li>Локальная вычислительная сеть (ЛВС).</li>
+              <li>Телефония и интернет.</li>
+              <li>Система оповещения и управления эвакуацией (СОУЭ).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сезонные работы -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <div class="accordion-header-title">
+            <div class="accordion-icon">🌦️</div>
+            <div>
+              <div>Сезонные работы и территория</div>
+              <div class="muted">Зима, лето и благоустройство</div>
+            </div>
+          </div>
+          <span class="accordion-chevron">▶</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <ul>
+              <li>Уборка снега и наледи с территории.</li>
+              <li>Очистка кровли от снега и сосулек.</li>
+              <li>Обработка территории противогололёдными материалами.</li>
+              <li>Уборка прилегающей территории (круглогодично).</li>
+              <li>Обслуживание ливневой канализации.</li>
+              <li>Озеленение и уход за территорией.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Конструкции здания -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <div class="accordion-header-title">
+            <div class="accordion-icon">🏗️</div>
+            <div>
+              <div>Конструкции здания</div>
+              <div class="muted">Кровля, фасады, двери и окна</div>
+            </div>
+          </div>
+          <span class="accordion-chevron">▶</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <ul>
+              <li>Обслуживание и ремонт кровли.</li>
+              <li>Обслуживание фасада.</li>
+              <li>Ремонт отмостки и дренажной системы.</li>
+              <li>Обслуживание дверей и ворот (включая автоматические).</li>
+              <li>Обслуживание оконных конструкций.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ремонтные работы -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <div class="accordion-header-title">
+            <div class="accordion-icon">🛠️</div>
+            <div>
+              <div>Ремонтные работы</div>
+              <div class="muted">Коммерческие объекты и частное жильё</div>
+            </div>
+          </div>
+          <span class="accordion-chevron">▶</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <ul>
+              <li>Мелкий косметический ремонт помещений.</li>
+              <li>Капитальный ремонт помещений.</li>
+              <li>Ремонт санузлов и душевых.</li>
+              <li>Малярные работы.</li>
+              <li>Плиточные работы.</li>
+              <li>Напольные покрытия.</li>
+              <li>Ремонт потолков (включая подвесные).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Дополнительные услуги -->
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <div class="accordion-header-title">
+            <div class="accordion-icon">➕</div>
+            <div>
+              <div>Дополнительные услуги</div>
+              <div class="muted">Клининг, вывоз мусора, дезинфекция и др.</div>
+            </div>
+          </div>
+          <span class="accordion-chevron">▶</span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <ul>
+              <li>Клининговые услуги (уборка помещений).</li>
+              <li>Вывоз ТБО и крупногабаритного мусора.</li>
+              <li>Дезинфекция и дератизация.</li>
+              <li>Обслуживание систем водоочистки.</li>
+              <li>Услуги инженера по эксплуатации здания.</li>
+              <li>Диспетчерская служба 24/7.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Опросник -->
+  <section class="card" id="oprosnik">
+    <h2>Опросный лист для расчёта стоимости</h2>
+    <p class="section-sub">
+      Заполните опросник и приложите его вместе с заявкой — так мы быстрее подготовим предложение по вашему объекту.
+    </p>
+    <p>
+      <a class="btn-primary" href="Oprosnik-TekhKon.pdf" download style="margin-right:8px;">
+        <span>⬇</span> Скачать опросный лист (PDF)
+      </a>
+      <a class="btn-primary" href="Oprosnik-TekhKon.docx" download>
+        <span>⬇</span> Скачать опросный лист (Word)
+      </a>
+    </p>
+    <p class="muted" style="margin-top:8px;">
+      После получения данных менеджер свяжется с вами в течение 1 рабочего дня
+      для уточнения деталей и согласования даты технического аудита.
+    </p>
+  </section>
+
+  <!-- Форма заявки -->
+  <section class="card">
+    <h2>Оставить заявку</h2>
+    <p class="section-sub">
+      Кратко опишите объект и прикрепите заполненный опросный лист — мы вернёмся с предложением по формату и стоимости обслуживания.
+    </p>
+    <form>
+      <div style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:18px;">
+        <div>
+          <label>Тип объекта
+            <input type="text" name="object_type" placeholder="Офис, склад, производство, МКД, частный дом и т.п.">
+          </label>
+          <label>Локация
+            <input type="text" name="location" placeholder="Москва, МО, населённый пункт">
+          </label>
+          <label>Площадь, м² (при наличии)
+            <input type="text" name="area" placeholder="Например, 5 000">
+          </label>
+          <label>Режим работы объекта
+            <input type="text" name="schedule" placeholder="Круглосуточно, 5/2, 6–7 дней и т.п.">
+          </label>
+        </div>
+        <div>
+          <label>Формат обслуживания
+            <textarea name="service_format" placeholder="Комплексное, абонентское, разовые работы, аварийное обслуживание 24/7 и т.д."></textarea>
+          </label>
+          <label>Дополнительные комментарии
+            <textarea name="extra" placeholder="Особенности объекта, желаемые сроки начала работ и ориентировочный бюджет."></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-top:10px;">
+        <div>
+          <label>Ваше имя
+            <input type="text" name="name" placeholder="Как к вам обращаться">
+          </label>
+        </div>
+        <div>
+          <label>Телефон или e‑mail
+            <input type="text" name="contact" placeholder="Телефон или e‑mail">
+          </label>
+        </div>
+      </div>
+
+      <p style="margin-top:8px;">Предпочтительный способ связи</p>
+      <div class="radio-group">
+        <label><input type="radio" name="contact_method" value="phone"> Телефон</label>
+        <label><input type="radio" name="contact_method" value="email"> E‑mail</label>
+        <label><input type="radio" name="contact_method" value="messenger"> Telegram/WhatsApp/VK</label>
+      </div>
+
+      <div class="file-input-wrapper">
+        <label>Загрузить заполненный опросный лист (PDF, Word, JPG, PNG)
+          <input type="file" name="survey_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        </label>
+        <p class="muted">
+          Сейчас загрузка демонстрационная — для реальной передачи файлов потребуется сервер или подключение внешнего сервиса.
+        </p>
+      </div>
+
+      <button type="submit" class="btn-primary" style="margin-top:8px;">
+        Отправить заявку
+      </button>
+    </form>
+  </section>
+
+  <!-- Контакты -->
+  <section class="card">
+    <h2 style="text-align:center;">Контакты</h2>
+    <p class="section-sub" style="text-align:center;">
+      Свяжитесь с нами удобным способом.
+    </p>
+    <ul class="contacts-list">
+      <li><strong>Телефон:</strong> +7 (999) 000‑00‑00</li>
+      <li><strong>E‑mail:</strong> info@tekhkon.ru</li>
+      <li><strong>Мессенджеры:</strong> Telegram/WhatsApp/VK</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Техкон. Обслуживание и ремонт недвижимости в Москве и Московской области.
+  </div>
+</footer>
+
+<script>
+  // Логика аккордеона
+  document.querySelectorAll(".accordion-header").forEach(function(btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.parentElement;
+      var body = item.querySelector(".accordion-body");
+      var isOpen = item.classList.contains("open");
+
+      if (isOpen) {
+        body.style.maxHeight = null;
+        item.classList.remove("open");
+      } else {
+        body.style.maxHeight = body.scrollHeight + "px";
+        item.classList.add("open");
+      }
+    });
+  });
+  // Изначально все аккордеоны закрыты
+</script>
+
+</body>
+</html>
